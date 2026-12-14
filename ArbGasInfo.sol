@@ -53,6 +53,7 @@ interface ArbGasInfo {
     /// @notice Get the gas accounting parameters. `gasPoolMax` is always zero, as the exponential pricing model has no such notion.
     /// @notice Starting from ArbOS version 50, `speedLimitPerSecond` corresponds to the target of the single-constraint pricing model.
     /// @notice For multi-constraint pricing model, use `getGasPricingConstraints` to retrieve the constraint set.
+    /// @notice In ArbOS version 70 and above, `speedLimitPerSecond` is the lowest gas constraint target.
     /// @return (speedLimitPerSecond, gasPoolMax, maxBlockGasLimit)
     function getGasAccountingParams() external view returns (uint256, uint256, uint256);
 

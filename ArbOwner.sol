@@ -381,6 +381,7 @@ interface ArbOwner {
     /// @notice - If zero constraints are provided, the chain uses the single-constraint pricing model.
     /// @notice   In that case, the single-constraint backlog can be set via `setBacklog`, which you may derive from multi-constraint
     /// @notice   parameters if desired.
+    /// @notice In ArbOS version 70 and above, gas is always priced by the constraints and the call reverts if zero constraints are provided.
     /// @notice Available in ArbOS version 50 and above.
     /// @param constraints Array of triples (gas_target_per_second, adjustment_window_seconds, starting_backlog_value)
     ///        - gas_target_per_second: target gas usage per second for the constraint (uint64, gas/sec)
