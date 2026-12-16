@@ -9,7 +9,7 @@ Parameters
 
 Licensor:             Offchain Labs
 
-Licensed Work:        Arbitrum Nitro Contracts
+Licensed Work:        Arbitrum Nitro Precompile Interfaces
                       The Licensed Work is (c) 2021-2026 Offchain Labs
 
 Additional Use Grant: You may use the Licensed Work in a production environment solely
