@@ -148,6 +148,7 @@ interface ArbOwner {
     /// @notice Set the computational speed limit for the chain
     /// @notice Starting from ArbOS version 50, continues to set the legacy single-constraint speed limit value.
     /// @notice It does not modify the multi-constraint pricing model configuration. To configure multiple constraints, use `setGasPricingConstraints`.
+    /// @notice Deprecated in ArbOS version 70 and above, where gas is always priced by the constraints and the speed limit has no effect on the L2 basefee.
     function setSpeedLimit(
         uint64 limit
     ) external;
@@ -166,6 +167,7 @@ interface ArbOwner {
     /// @notice Set the L2 gas pricing inertia
     /// @notice Starting from ArbOS version 50, continues to set the single-constraint pricing inertia value.
     /// @notice It does not modify the multi-constraint pricing model configuration. To configure multiple constraints, use `setGasPricingConstraints`.
+    /// @notice Deprecated in ArbOS version 70 and above, where gas is always priced by the constraints and the inertia has no effect on the L2 basefee.
     function setL2GasPricingInertia(
         uint64 sec
     ) external;
@@ -173,6 +175,7 @@ interface ArbOwner {
     /// @notice Set the L2 gas backlog tolerance
     /// @notice Starting from ArbOS version 50, continues to set the single-constraint backlog tolerance value.
     /// @notice It does not modify the multi-constraint pricing model configuration. There is no tolerance for backlogged gas in the new multi-constraint pricing model.
+    /// @notice Deprecated in ArbOS version 70 and above, where gas is always priced by the constraints and the backlog tolerance has no effect on the L2 basefee.
     function setL2GasBacklogTolerance(
         uint64 sec
     ) external;
@@ -360,6 +363,7 @@ interface ArbOwner {
 
     /// @notice Set the backlogged amount of gas burnt used by the single-constraint pricing model only.
     /// @notice To configure backlogs for the multi-constraint pricing model, use `setGasPricingConstraints()`.
+    /// @notice Deprecated in ArbOS version 70 and above, where gas is always priced by the constraints and this backlog has no effect on the L2 basefee.
     /// @param backlog The backlog value in gas units to assign to the single-constraint pricing model.
     function setGasBacklog(
         uint64 backlog
@@ -377,6 +381,7 @@ interface ArbOwner {
     /// @notice - If zero constraints are provided, the chain uses the single-constraint pricing model.
     /// @notice   In that case, the single-constraint backlog can be set via `setBacklog`, which you may derive from multi-constraint
     /// @notice   parameters if desired.
+    /// @notice In ArbOS version 70 and above, gas is always priced by the constraints and the call reverts if zero constraints are provided.
     /// @notice Available in ArbOS version 50 and above.
     /// @param constraints Array of triples (gas_target_per_second, adjustment_window_seconds, starting_backlog_value)
     ///        - gas_target_per_second: target gas usage per second for the constraint (uint64, gas/sec)

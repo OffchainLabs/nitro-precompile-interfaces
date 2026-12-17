@@ -53,6 +53,7 @@ interface ArbGasInfo {
     /// @notice Get the gas accounting parameters. `gasPoolMax` is always zero, as the exponential pricing model has no such notion.
     /// @notice Starting from ArbOS version 50, `speedLimitPerSecond` corresponds to the target of the single-constraint pricing model.
     /// @notice For multi-constraint pricing model, use `getGasPricingConstraints` to retrieve the constraint set.
+    /// @notice In ArbOS version 70 and above, `speedLimitPerSecond` is the lowest gas constraint target.
     /// @return (speedLimitPerSecond, gasPoolMax, maxBlockGasLimit)
     function getGasAccountingParams() external view returns (uint256, uint256, uint256);
 
@@ -86,16 +87,19 @@ interface ArbGasInfo {
     /// @notice Get the backlogged amount of gas burnt in excess of the speed limit
     /// @notice Starting from ArbOS version 50, returns the backlog value from the single-constraint pricing model.
     /// @notice For multi-constraint pricing model, use `getGasPricingConstraints` to get backlog values for each configured constraint.
+    /// @notice Deprecated in ArbOS version 70 and above, where gas is always priced by the constraints and this backlog has no effect on the L2 basefee.
     function getGasBacklog() external view returns (uint64);
 
     /// @notice Get how slowly ArbOS updates the L2 basefee in response to backlogged gas
     /// @notice Starting from ArbOS version 50, returns the inertia value used by the single-constraint pricing model.
     /// @notice For new integrations, prefer `getGasPricingConstraints`.
+    /// @notice Deprecated in ArbOS version 70 and above, where gas is always priced by the constraints and the inertia has no effect on the L2 basefee.
     function getPricingInertia() external view returns (uint64);
 
     /// @notice Get the forgivable amount of backlogged gas ArbOS will ignore when raising the basefee
     /// @notice Starting from ArbOS version 50, returns the backlog tolerance value used by the single-constraint pricing model.
     /// @notice There is no tolerance for backlogged gas in the new multi-constraint pricing model.
+    /// @notice Deprecated in ArbOS version 70 and above, where gas is always priced by the constraints and the backlog tolerance has no effect on the L2 basefee.
     function getGasBacklogTolerance() external view returns (uint64);
 
     /// @notice Returns the surplus of funds for L1 batch posting payments (may be negative).
