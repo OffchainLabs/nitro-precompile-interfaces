@@ -173,4 +173,50 @@ interface ArbGasInfo {
     /// @return baseFees An array of base fees in wei, one entry for each `ResourceKind` value.
     /// @notice Available in ArbOS version 60 and above.
     function getMultiGasBaseFee() external view returns (uint256[] memory baseFees);
+
+    /// @notice Returns whether the L1 pricer charges per raw byte instead of per unit of compressed size
+    /// @notice Available in ArbOS version 70 and above
+    function isL1DataPricingActive() external view returns (bool);
+
+    /// @notice Returns the price charged in the current block, in wei per raw byte
+    /// @notice Available in ArbOS version 70 and above
+    function getL1DataPrice() external view returns (uint256);
+
+    /// @notice Returns the L1 pricer's own price, which tracks the cost of posting data
+    /// @notice Available in ArbOS version 70 and above
+    function getL1DataBasePrice() external view returns (uint256);
+
+    /// @notice Returns the L1 data congestion multiplier, where 1e18 is 1.0
+    /// @notice Available in ArbOS version 70 and above
+    function getL1DataCongestionMultiplier() external view returns (uint256);
+
+    /// @notice Returns the L1 data congestion backlog, in raw bytes
+    /// @notice Available in ArbOS version 70 and above
+    function getL1DataBacklog() external view returns (uint64);
+
+    /// @notice Returns the minimum L1 data price, in wei per raw byte
+    /// @notice Available in ArbOS version 70 and above
+    function getL1DataMinPrice() external view returns (uint256);
+
+    /// @notice Returns the minimum L1 data price relative to the L2 base fee, in L2 gas per raw byte
+    /// @notice Available in ArbOS version 70 and above
+    function getL1DataMinGasPerByte() external view returns (uint64);
+
+    /// @notice Returns the remaining L1 data pricing parameters
+    /// @return maxPriceGrowthBips the most the price can grow from one block to the next, in basis points
+    /// @return backlogTarget the rate of raw bytes per second above which the backlog grows
+    /// @return backlogWindow the adjustment window of the congestion multiplier, in milliseconds
+    /// @return excessFeeRecipient the account that receives fees above the L1 pricer's own price, zero meaning the network fee account
+    /// @return blobDetection whether a batch posting report with extra gas is priced by its blob capacity
+    /// @notice Available in ArbOS version 70 and above
+    function getL1DataPricingParams()
+        external
+        view
+        returns (
+            uint64 maxPriceGrowthBips,
+            uint64 backlogTarget,
+            uint64 backlogWindow,
+            address excessFeeRecipient,
+            bool blobDetection
+        );
 }

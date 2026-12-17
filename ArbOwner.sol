@@ -460,6 +460,61 @@ interface ArbOwner {
         address deactivator
     ) external;
 
+    /// @notice Switches the L1 pricer from charging per unit of compressed size to charging per raw byte
+    /// @notice The compression ratio is the chain's recent raw bytes per Brotli level 1 compressed byte, in basis points
+    /// @notice Converts the pricer's price per unit, units since update, equilibration units and reward rate to raw byte units and sets the amortized cost cap to zero
+    /// @notice Reverts if already active, if the ratio is outside 5000 to 1000000, or if the backlog target, backlog window or max price growth are unset
+    /// @notice Available in ArbOS version 70 and above
+    function activateL1DataPricing(
+        uint64 compressionRatioBips
+    ) external;
+
+    /// @notice Sets the minimum L1 data price, in wei per raw byte
+    /// @notice Available in ArbOS version 70 and above
+    function setL1DataMinPrice(
+        uint256 weiPerByte
+    ) external;
+
+    /// @notice Sets the minimum L1 data price relative to the L2 base fee, in L2 gas per raw byte
+    /// @notice Available in ArbOS version 70 and above with default as 34
+    function setL1DataMinGasPerByte(
+        uint64 gasPerByte
+    ) external;
+
+    /// @notice Sets the most the L1 data price can grow from one block to the next, in basis points
+    /// @notice Reverts if below 10000
+    /// @notice Available in ArbOS version 70 and above with default as 10184
+    function setL1DataMaxPriceGrowthBips(
+        uint64 growthBips
+    ) external;
+
+    /// @notice Sets the rate of raw bytes above which the L1 data congestion backlog grows
+    /// @notice Reverts if zero
+    /// @notice Available in ArbOS version 70 and above with default as 712500
+    function setL1DataBacklogTarget(
+        uint64 bytesPerSecond
+    ) external;
+
+    /// @notice Sets the adjustment window of the L1 data congestion multiplier
+    /// @notice Reverts if zero
+    /// @notice Available in ArbOS version 70 and above with default as 1828
+    function setL1DataBacklogWindow(
+        uint64 milliseconds
+    ) external;
+
+    /// @notice Sets the account that receives the part of each L1 data fee above the L1 pricer's own price
+    /// @notice The zero address sends it to the network fee account
+    /// @notice Available in ArbOS version 70 and above
+    function setL1DataExcessFeeRecipient(
+        address recipient
+    ) external;
+
+    /// @notice Sets whether a batch posting report with extra gas is priced by its blob capacity instead of its length
+    /// @notice Available in ArbOS version 70 and above with default as false
+    function setL1DataBlobDetection(
+        bool enable
+    ) external;
+
     /// Emitted when a successful call is made to this precompile
     event OwnerActs(bytes4 indexed method, address indexed owner, bytes data);
 }
