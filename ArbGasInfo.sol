@@ -216,7 +216,7 @@ interface ArbGasInfo {
     function getRawByteBacklogWindow() external view returns (uint64);
 
     /// @notice Returns the account that receives the part of each L1 data fee above the L1 pricer's own price
-    /// @notice The zero address means the network fee account
+    /// @notice Returns address(0) if not explicitly set (the network fee account is used as fallback at runtime)
     /// @notice Available in ArbOS version 70 and above
     function getRawByteExcessFeeRecipient() external view returns (address);
 }
