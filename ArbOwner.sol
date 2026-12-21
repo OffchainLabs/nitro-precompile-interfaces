@@ -509,12 +509,6 @@ interface ArbOwner {
         address recipient
     ) external;
 
-    /// @notice Sets whether a batch posting report with extra gas is priced by its blob capacity instead of its length
-    /// @notice Available in ArbOS version 70 and above with default as false
-    function setL1DataBlobDetection(
-        bool enable
-    ) external;
-
     /// Emitted when a successful call is made to this precompile
     event OwnerActs(bytes4 indexed method, address indexed owner, bytes data);
 }

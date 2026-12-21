@@ -207,7 +207,6 @@ interface ArbGasInfo {
     /// @return backlogTarget the rate of raw bytes per second above which the backlog grows
     /// @return backlogWindow the adjustment window of the congestion multiplier, in milliseconds
     /// @return excessFeeRecipient the account that receives fees above the L1 pricer's own price, zero meaning the network fee account
-    /// @return blobDetection whether a batch posting report with extra gas is priced by its blob capacity
     /// @notice Available in ArbOS version 70 and above
     function getL1DataPricingParams()
         external
@@ -216,7 +215,6 @@ interface ArbGasInfo {
             uint64 maxPriceGrowthBips,
             uint64 backlogTarget,
             uint64 backlogWindow,
-            address excessFeeRecipient,
-            bool blobDetection
+            address excessFeeRecipient
         );
 }
