@@ -489,7 +489,7 @@ interface ArbOwner {
     /// @notice The limit holds even when it keeps the price below its target, including the minimums set by
     /// @notice setRawByteMinPrice and setRawByteMinGasPerByte
     /// @notice Reverts if below 10000
-    /// @notice Available in ArbOS version 70 and above with default as 10184
+    /// @notice Available in ArbOS version 70 and above with default as 10466
     function setRawByteMaxPriceGrowthBips(
         uint64 growthBips
     ) external;
@@ -497,7 +497,7 @@ interface ArbOwner {
     /// @notice Sets the target throughput, in raw bytes per second
     /// @notice The congestion backlog grows while data arrives faster than this and drains otherwise
     /// @notice Reverts if zero
-    /// @notice Available in ArbOS version 70 and above with default as 712500
+    /// @notice Available in ArbOS version 70 and above with default as 285000
     function setRawByteBacklogTarget(
         uint64 bytesPerSecond
     ) external;
