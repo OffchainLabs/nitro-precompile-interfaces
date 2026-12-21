@@ -179,7 +179,6 @@ interface ArbGasInfo {
     function isRawBytePricingActive() external view returns (bool);
 
     /// @notice Returns the price charged in the current block, in wei per raw byte
-    /// @notice It can be below the minimums while the per-block growth limit holds it back
     /// @notice Available in ArbOS version 70 and above
     function getRawBytePrice() external view returns (uint256);
 
