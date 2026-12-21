@@ -470,14 +470,16 @@ interface ArbOwner {
     ) external;
 
     /// @notice Sets the minimum the raw byte price moves toward, in wei per raw byte
-    /// @notice The per-block growth limit takes precedence, so the price reaches a raised minimum over several blocks
+    /// @notice Raising it above the current price does not take effect at once: the price rises toward it
+    /// @notice by at most the max price growth per block
     /// @notice Available in ArbOS version 70 and above
     function setRawByteMinPrice(
         uint256 weiPerByte
     ) external;
 
     /// @notice Sets the minimum the raw byte price moves toward relative to the L2 base fee, in L2 gas per raw byte
-    /// @notice The per-block growth limit takes precedence, so the price reaches a raised minimum over several blocks
+    /// @notice Raising it above the current price does not take effect at once: the price rises toward it
+    /// @notice by at most the max price growth per block
     /// @notice Available in ArbOS version 70 and above with default as 34
     function setRawByteMinGasPerByte(
         uint64 gasPerByte
