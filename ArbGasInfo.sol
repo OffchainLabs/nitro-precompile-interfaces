@@ -202,19 +202,20 @@ interface ArbGasInfo {
     /// @notice Available in ArbOS version 70 and above
     function getRawByteMinGasPerByte() external view returns (uint64);
 
-    /// @notice Returns the remaining raw byte pricing parameters
-    /// @return maxPriceGrowthBips the most the price can grow from one block to the next, in basis points
-    /// @return backlogTarget the rate of raw bytes per second above which the backlog grows
-    /// @return backlogWindow the adjustment window of the congestion multiplier, in milliseconds
-    /// @return excessFeeRecipient the account that receives fees above the L1 pricer's own price, zero meaning the network fee account
+    /// @notice Returns the most the raw byte price can grow from one block to the next, in basis points
     /// @notice Available in ArbOS version 70 and above
-    function getRawBytePricingParams()
-        external
-        view
-        returns (
-            uint64 maxPriceGrowthBips,
-            uint64 backlogTarget,
-            uint64 backlogWindow,
-            address excessFeeRecipient
-        );
+    function getRawByteMaxPriceGrowthBips() external view returns (uint64);
+
+    /// @notice Returns the rate of raw bytes per second above which the raw byte congestion backlog grows
+    /// @notice Available in ArbOS version 70 and above
+    function getRawByteBacklogTarget() external view returns (uint64);
+
+    /// @notice Returns the adjustment window of the raw byte congestion multiplier, in milliseconds
+    /// @notice Available in ArbOS version 70 and above
+    function getRawByteBacklogWindow() external view returns (uint64);
+
+    /// @notice Returns the account that receives the part of each L1 data fee above the L1 pricer's own price
+    /// @notice The zero address means the network fee account
+    /// @notice Available in ArbOS version 70 and above
+    function getRawByteExcessFeeRecipient() external view returns (address);
 }
