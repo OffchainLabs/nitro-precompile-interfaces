@@ -465,50 +465,50 @@ interface ArbOwner {
     /// @notice Converts the pricer's price per unit, units since update, equilibration units and reward rate to raw byte units and sets the amortized cost cap to zero
     /// @notice Reverts if already active, if the ratio is outside 5000 to 1000000, or if the backlog target, backlog window or max price growth are unset
     /// @notice Available in ArbOS version 70 and above
-    function activateL1DataPricing(
+    function activateRawBytePricing(
         uint64 compressionRatioBips
     ) external;
 
-    /// @notice Sets the minimum the L1 data price moves toward, in wei per raw byte
+    /// @notice Sets the minimum the raw byte price moves toward, in wei per raw byte
     /// @notice The per-block growth limit takes precedence, so the price reaches a raised minimum over several blocks
     /// @notice Available in ArbOS version 70 and above
-    function setL1DataMinPrice(
+    function setRawByteMinPrice(
         uint256 weiPerByte
     ) external;
 
-    /// @notice Sets the minimum the L1 data price moves toward relative to the L2 base fee, in L2 gas per raw byte
+    /// @notice Sets the minimum the raw byte price moves toward relative to the L2 base fee, in L2 gas per raw byte
     /// @notice The per-block growth limit takes precedence, so the price reaches a raised minimum over several blocks
     /// @notice Available in ArbOS version 70 and above with default as 34
-    function setL1DataMinGasPerByte(
+    function setRawByteMinGasPerByte(
         uint64 gasPerByte
     ) external;
 
-    /// @notice Sets the most the L1 data price can grow from one block to the next, in basis points
+    /// @notice Sets the most the raw byte price can grow from one block to the next, in basis points
     /// @notice The limit holds even when it keeps the price below the minimums
     /// @notice Reverts if below 10000
     /// @notice Available in ArbOS version 70 and above with default as 10184
-    function setL1DataMaxPriceGrowthBips(
+    function setRawByteMaxPriceGrowthBips(
         uint64 growthBips
     ) external;
 
-    /// @notice Sets the rate of raw bytes above which the L1 data congestion backlog grows
+    /// @notice Sets the rate of raw bytes above which the raw byte congestion backlog grows
     /// @notice Reverts if zero
     /// @notice Available in ArbOS version 70 and above with default as 712500
-    function setL1DataBacklogTarget(
+    function setRawByteBacklogTarget(
         uint64 bytesPerSecond
     ) external;
 
-    /// @notice Sets the adjustment window of the L1 data congestion multiplier
+    /// @notice Sets the adjustment window of the raw byte congestion multiplier
     /// @notice Reverts if zero
     /// @notice Available in ArbOS version 70 and above with default as 1828
-    function setL1DataBacklogWindow(
+    function setRawByteBacklogWindow(
         uint64 milliseconds
     ) external;
 
     /// @notice Sets the account that receives the part of each L1 data fee above the L1 pricer's own price
     /// @notice The zero address sends it to the network fee account
     /// @notice Available in ArbOS version 70 and above
-    function setL1DataExcessFeeRecipient(
+    function setRawByteExcessFeeRecipient(
         address recipient
     ) external;
 
