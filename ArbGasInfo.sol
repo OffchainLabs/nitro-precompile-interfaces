@@ -186,7 +186,7 @@ interface ArbGasInfo {
     /// @notice Available in ArbOS version 70 and above
     function getRawByteBasePrice() external view returns (uint256);
 
-    /// @notice Returns the raw byte congestion multiplier, where 1e18 is 1.0
+    /// @notice Returns the raw byte congestion multiplier, in basis points, where 10000 is 1.0
     /// @notice Available in ArbOS version 70 and above
     function getRawByteCongestionMultiplier() external view returns (uint256);
 
