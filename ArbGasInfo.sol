@@ -206,7 +206,8 @@ interface ArbGasInfo {
     /// @notice Available in ArbOS version 70 and above
     function getRawByteMaxPriceGrowthBips() external view returns (uint64);
 
-    /// @notice Returns the rate of raw bytes per second above which the raw byte congestion backlog grows
+    /// @notice Returns the target throughput, in raw bytes per second
+    /// @notice The congestion backlog grows while data arrives faster than this and drains otherwise
     /// @notice Available in ArbOS version 70 and above
     function getRawByteBacklogTarget() external view returns (uint64);
 

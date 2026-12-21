@@ -491,7 +491,8 @@ interface ArbOwner {
         uint64 growthBips
     ) external;
 
-    /// @notice Sets the rate of raw bytes above which the raw byte congestion backlog grows
+    /// @notice Sets the target throughput, in raw bytes per second
+    /// @notice The congestion backlog grows while data arrives faster than this and drains otherwise
     /// @notice Reverts if zero
     /// @notice Available in ArbOS version 70 and above with default as 712500
     function setRawByteBacklogTarget(
