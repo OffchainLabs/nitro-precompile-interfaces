@@ -469,19 +469,22 @@ interface ArbOwner {
         uint64 compressionRatioBips
     ) external;
 
-    /// @notice Sets the minimum L1 data price, in wei per raw byte
+    /// @notice Sets the minimum the L1 data price moves toward, in wei per raw byte
+    /// @notice The per-block growth limit takes precedence, so the price reaches a raised minimum over several blocks
     /// @notice Available in ArbOS version 70 and above
     function setL1DataMinPrice(
         uint256 weiPerByte
     ) external;
 
-    /// @notice Sets the minimum L1 data price relative to the L2 base fee, in L2 gas per raw byte
+    /// @notice Sets the minimum the L1 data price moves toward relative to the L2 base fee, in L2 gas per raw byte
+    /// @notice The per-block growth limit takes precedence, so the price reaches a raised minimum over several blocks
     /// @notice Available in ArbOS version 70 and above with default as 34
     function setL1DataMinGasPerByte(
         uint64 gasPerByte
     ) external;
 
     /// @notice Sets the most the L1 data price can grow from one block to the next, in basis points
+    /// @notice The limit holds even when it keeps the price below the minimums
     /// @notice Reverts if below 10000
     /// @notice Available in ArbOS version 70 and above with default as 10184
     function setL1DataMaxPriceGrowthBips(

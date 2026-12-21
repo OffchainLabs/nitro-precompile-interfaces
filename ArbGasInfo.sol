@@ -179,6 +179,7 @@ interface ArbGasInfo {
     function isL1DataPricingActive() external view returns (bool);
 
     /// @notice Returns the price charged in the current block, in wei per raw byte
+    /// @notice It can be below the minimums while the per-block growth limit holds it back
     /// @notice Available in ArbOS version 70 and above
     function getL1DataPrice() external view returns (uint256);
 
@@ -194,11 +195,11 @@ interface ArbGasInfo {
     /// @notice Available in ArbOS version 70 and above
     function getL1DataBacklog() external view returns (uint64);
 
-    /// @notice Returns the minimum L1 data price, in wei per raw byte
+    /// @notice Returns the minimum the L1 data price moves toward, in wei per raw byte
     /// @notice Available in ArbOS version 70 and above
     function getL1DataMinPrice() external view returns (uint256);
 
-    /// @notice Returns the minimum L1 data price relative to the L2 base fee, in L2 gas per raw byte
+    /// @notice Returns the minimum the L1 data price moves toward relative to the L2 base fee, in L2 gas per raw byte
     /// @notice Available in ArbOS version 70 and above
     function getL1DataMinGasPerByte() external view returns (uint64);
 
