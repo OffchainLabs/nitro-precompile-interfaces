@@ -219,4 +219,12 @@ interface ArbGasInfo {
     /// @notice Returns address(0) if not explicitly set (the network fee account is used as fallback at runtime)
     /// @notice Available in ArbOS version 70 and above
     function getRawByteExcessFeeRecipient() external view returns (address);
+
+    /// @notice Returns the wei held to cover the L1 pricer's deficits
+    /// @notice Available in ArbOS version 70 and above
+    function getRawByteFeeReserve() external view returns (uint256);
+
+    /// @notice Returns the most the raw byte fee reserve holds, in wei
+    /// @notice Available in ArbOS version 70 and above
+    function getRawByteFeeReserveCap() external view returns (uint256);
 }

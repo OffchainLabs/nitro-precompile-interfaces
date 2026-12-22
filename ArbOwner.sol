@@ -516,6 +516,16 @@ interface ArbOwner {
         address recipient
     ) external;
 
+    /// @notice Sets the most the raw byte fee reserve holds, in wei
+    /// @notice The reserve takes the part of each L1 data fee above the L1 pricer's own price until it reaches the cap,
+    /// @notice and covers the L1 pricer's deficits. Only what does not fit goes to the excess fee recipient
+    /// @notice Lowering the cap below the reserve releases nothing: the reserve takes no more fees
+    /// @notice until covering deficits brings it below the cap
+    /// @notice Available in ArbOS version 70 and above with default as 0
+    function setRawByteFeeReserveCap(
+        uint256 weiCap
+    ) external;
+
     /// Emitted when a successful call is made to this precompile
     event OwnerActs(bytes4 indexed method, address indexed owner, bytes data);
 }
