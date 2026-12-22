@@ -203,7 +203,7 @@ interface ArbGasInfo {
     /// @notice Available in ArbOS version 70 and above
     function getRawByteMinGasPerByte() external view returns (uint64);
 
-    /// @notice Returns the most the raw byte price can grow from one block to the next, in basis points
+    /// @notice Returns the largest factor the raw byte price can grow by from one block to the next, in basis points
     /// @notice Available in ArbOS version 70 and above
     function getRawByteMaxPriceGrowthBips() external view returns (uint64);
 
@@ -232,7 +232,8 @@ interface ArbGasInfo {
     /// @notice Available in ArbOS version 70 and above
     function getRawByteFeeReserve() external view returns (uint256);
 
-    /// @notice Returns the most the raw byte fee reserve holds, in wei
+    /// @notice Returns the cap on the raw byte fee reserve, in wei
+    /// @notice The reserve stops taking fees once it holds this much
     /// @notice Available in ArbOS version 70 and above
     function getRawByteFeeReserveCap() external view returns (uint256);
 }

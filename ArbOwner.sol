@@ -485,7 +485,7 @@ interface ArbOwner {
         uint64 gasPerByte
     ) external;
 
-    /// @notice Sets the most the raw byte price can grow from one block to the next, in basis points
+    /// @notice Sets the largest factor the raw byte price can grow by from one block to the next, in basis points
     /// @notice The limit holds even when it keeps the price below its target, including the minimums set by
     /// @notice setRawByteMinPrice and setRawByteMinGasPerByte
     /// @notice Reverts if below 10000
@@ -526,7 +526,7 @@ interface ArbOwner {
         uint64 multiplierBips
     ) external;
 
-    /// @notice Sets the most the raw byte fee reserve holds, in wei
+    /// @notice Sets the cap on the raw byte fee reserve, in wei
     /// @notice The reserve takes what each transaction pays for L1 data above the base price until it reaches the cap,
     /// @notice and covers the L1 pricer's deficits. Only what does not fit goes to the excess fee recipient
     /// @notice Lowering the cap below the reserve releases nothing: the reserve takes no more fees
