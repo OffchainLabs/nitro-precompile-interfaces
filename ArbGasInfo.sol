@@ -218,7 +218,7 @@ interface ArbGasInfo {
     /// @notice Available in ArbOS version 70 and above
     function getRawByteBacklogWindow() external view returns (uint64);
 
-    /// @notice Returns the account that receives what each transaction pays for L1 data above the base price,
+    /// @notice Returns the account that receives L1 data fees paid above the base price,
     /// @notice once the fee reserve has reached its cap
     /// @notice Returns address(0) if not explicitly set (the network fee account is used as fallback at runtime)
     /// @notice Available in ArbOS version 70 and above

@@ -506,9 +506,9 @@ interface ArbOwner {
         uint64 milliseconds
     ) external;
 
-    /// @notice Sets the account that receives what each transaction pays for L1 data above the base price,
+    /// @notice Sets the account that receives L1 data fees paid above the base price,
     /// @notice once the fee reserve has reached its cap
-    /// @notice The zero address sends it to the network fee account
+    /// @notice The zero address sends them to the network fee account
     /// @notice Available in ArbOS version 70 and above
     function setRawByteExcessFeeRecipient(
         address recipient
@@ -524,7 +524,7 @@ interface ArbOwner {
     ) external;
 
     /// @notice Sets the cap on the raw byte fee reserve, in wei
-    /// @notice The reserve takes what each transaction pays for L1 data above the base price until it reaches the cap,
+    /// @notice The reserve takes L1 data fees paid above the base price until it reaches the cap,
     /// @notice and covers the L1 pricer's deficits. Only what does not fit goes to the excess fee recipient
     /// @notice Lowering the cap below the reserve releases nothing: the reserve takes no more fees
     /// @notice until covering deficits brings it below the cap
