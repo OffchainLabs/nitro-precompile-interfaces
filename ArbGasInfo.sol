@@ -216,13 +216,14 @@ interface ArbGasInfo {
     /// @notice Available in ArbOS version 70 and above
     function getRawByteBacklogWindow() external view returns (uint64);
 
-    /// @notice Returns the account that receives the part of each L1 data fee above the L1 pricer's own price
+    /// @notice Returns the account that receives what each transaction pays for L1 data above the base price,
+    /// @notice once the fee reserve has reached its cap
     /// @notice Returns address(0) if not explicitly set (the network fee account is used as fallback at runtime)
     /// @notice Available in ArbOS version 70 and above
     function getRawByteExcessFeeRecipient() external view returns (address);
 
     /// @notice Returns how many times a batch's cost per byte of the space it took on the parent chain
-    /// @notice the L1 pricer's own price can reach, in basis points
+    /// @notice the base price can reach, in basis points
     /// @notice Available in ArbOS version 70 and above
     function getRawByteBasePriceCapMultiplierBips() external view returns (uint64);
 
