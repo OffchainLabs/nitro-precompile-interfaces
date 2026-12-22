@@ -173,4 +173,69 @@ interface ArbGasInfo {
     /// @return baseFees An array of base fees in wei, one entry for each `ResourceKind` value.
     /// @notice Available in ArbOS version 60 and above.
     function getMultiGasBaseFee() external view returns (uint256[] memory baseFees);
+
+    /// @notice Returns whether the L1 pricer charges per raw byte instead of per unit of compressed size
+    /// @notice Available in ArbOS version 70 and above
+    function isRawBytePricingActive() external view returns (bool);
+
+    /// @notice Returns the price charged in the current block, in wei per raw byte
+    /// @notice Available in ArbOS version 70 and above
+    function getRawBytePrice() external view returns (uint256);
+
+    /// @notice Returns the base price, in wei per raw byte: the price the L1 pricer sets at each batch posting report
+    /// @notice to cover the cost of posting data, before the minimums and the congestion multiplier are applied
+    /// @notice Available in ArbOS version 70 and above
+    function getRawByteBasePrice() external view returns (uint256);
+
+    /// @notice Returns the raw byte congestion multiplier, in basis points, where 10000 is 1.0
+    /// @notice Available in ArbOS version 70 and above
+    function getRawByteCongestionMultiplierBips() external view returns (uint256);
+
+    /// @notice Returns the raw byte congestion backlog, in raw bytes
+    /// @notice Available in ArbOS version 70 and above
+    function getRawByteBacklog() external view returns (uint64);
+
+    /// @notice Returns the minimum raw byte price, in wei per raw byte
+    /// @notice The price can be below it while the max price growth per block limits how fast it rises
+    /// @notice Available in ArbOS version 70 and above
+    function getRawByteMinPrice() external view returns (uint256);
+
+    /// @notice Returns the minimum raw byte price as a multiple of the L2 base fee, in L2 gas per raw byte
+    /// @notice The price can be below it while the max price growth per block limits how fast it rises
+    /// @notice Available in ArbOS version 70 and above
+    function getRawByteMinGasPerByte() external view returns (uint64);
+
+    /// @notice Returns the largest factor the raw byte price can grow by from one block to the next, in basis points
+    /// @notice Available in ArbOS version 70 and above
+    function getRawByteMaxPriceGrowthPerBlockBips() external view returns (uint64);
+
+    /// @notice Returns the target throughput, in raw bytes per second
+    /// @notice The congestion backlog grows while data arrives faster than this and drains otherwise
+    /// @notice Available in ArbOS version 70 and above
+    function getRawByteBacklogTargetPerSecond() external view returns (uint64);
+
+    /// @notice Returns the adjustment window of the raw byte congestion multiplier, in milliseconds
+    /// @notice Available in ArbOS version 70 and above
+    function getRawByteBacklogWindowMs() external view returns (uint64);
+
+    /// @notice Returns the account that receives L1 data fees paid above the base price,
+    /// @notice once the fee reserve has reached its cap
+    /// @notice Returns address(0) if not explicitly set (the network fee account is used as fallback at runtime)
+    /// @notice Available in ArbOS version 70 and above
+    function getRawByteExcessFeeRecipient() external view returns (address);
+
+    /// @notice Returns the base price cap multiplier, in basis points, where 10000 is 1.0
+    /// @notice Each batch posting report caps the base price at this multiplier times the batch's cost,
+    /// @notice divided by the bytes of space the batch took on the parent chain
+    /// @notice Available in ArbOS version 70 and above
+    function getRawByteBasePriceCapMultiplierBips() external view returns (uint64);
+
+    /// @notice Returns the wei held to cover the L1 pricer's deficits
+    /// @notice Available in ArbOS version 70 and above
+    function getRawByteFeeReserve() external view returns (uint256);
+
+    /// @notice Returns the cap on the raw byte fee reserve, in wei
+    /// @notice The reserve stops taking fees once it holds this much
+    /// @notice Available in ArbOS version 70 and above
+    function getRawByteFeeReserveCap() external view returns (uint256);
 }

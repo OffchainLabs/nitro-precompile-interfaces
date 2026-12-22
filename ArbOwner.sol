@@ -460,6 +460,79 @@ interface ArbOwner {
         address deactivator
     ) external;
 
+    /// @notice Switches the L1 pricer from charging per unit of compressed size to charging per raw byte
+    /// @notice The compression ratio is the chain's recent raw bytes per byte compressed at its configured Brotli compression level, in basis points (10000 if compression is disabled)
+    /// @notice Reverts if already active, if the ratio is zero, or if the backlog target, backlog window or max price growth are unset
+    /// @notice Available in ArbOS version 70 and above
+    function activateRawBytePricing(
+        uint64 compressionRatioBips
+    ) external;
+
+    /// @notice Sets the minimum raw byte price, in wei per raw byte
+    /// @notice Raising it above the current price does not take effect at once: the price rises to it
+    /// @notice by at most the max price growth per block
+    /// @notice Available in ArbOS version 70 and above
+    function setRawByteMinPrice(
+        uint256 weiPerByte
+    ) external;
+
+    /// @notice Sets the minimum raw byte price as a multiple of the L2 base fee, in L2 gas per raw byte
+    /// @notice Raising it above the current price does not take effect at once: the price rises to it
+    /// @notice by at most the max price growth per block
+    /// @notice Available in ArbOS version 70 and above with default as 34
+    function setRawByteMinGasPerByte(
+        uint64 gasPerByte
+    ) external;
+
+    /// @notice Sets the largest factor the raw byte price can grow by from one block to the next, in basis points
+    /// @notice Reverts if below 10000
+    /// @notice Available in ArbOS version 70 and above with default as 10466
+    function setRawByteMaxPriceGrowthPerBlockBips(
+        uint64 growthBips
+    ) external;
+
+    /// @notice Sets the target throughput, in raw bytes per second
+    /// @notice The congestion backlog grows while data arrives faster than this and drains otherwise
+    /// @notice Reverts if zero
+    /// @notice Available in ArbOS version 70 and above with default as 285000
+    function setRawByteBacklogTargetPerSecond(
+        uint64 bytesPerSecond
+    ) external;
+
+    /// @notice Sets the adjustment window of the raw byte congestion multiplier, in milliseconds
+    /// @notice Reverts if zero
+    /// @notice Available in ArbOS version 70 and above with default as 1828
+    function setRawByteBacklogWindowMs(
+        uint64 milliseconds
+    ) external;
+
+    /// @notice Sets the account that receives L1 data fees paid above the base price,
+    /// @notice once the fee reserve has reached its cap
+    /// @notice The zero address sends them to the network fee account
+    /// @notice Available in ArbOS version 70 and above
+    function setRawByteExcessFeeRecipient(
+        address recipient
+    ) external;
+
+    /// @notice Sets the base price cap multiplier, in basis points, where 10000 is 1.0
+    /// @notice Each batch posting report caps the base price at this multiplier times the batch's cost,
+    /// @notice divided by the bytes of space the batch took on the parent chain, including while the L1 pricer is in deficit
+    /// @notice Reverts if below 10000
+    /// @notice Available in ArbOS version 70 and above with default as 100000
+    function setRawByteBasePriceCapMultiplierBips(
+        uint64 multiplierBips
+    ) external;
+
+    /// @notice Sets the cap on the raw byte fee reserve, in wei
+    /// @notice The reserve takes L1 data fees paid above the base price until it reaches the cap,
+    /// @notice and covers the L1 pricer's deficits. Only what does not fit goes to the excess fee recipient
+    /// @notice Lowering the cap below the reserve releases nothing: the reserve takes no more fees
+    /// @notice until covering deficits brings it below the cap
+    /// @notice Available in ArbOS version 70 and above with default as 0
+    function setRawByteFeeReserveCap(
+        uint256 weiCap
+    ) external;
+
     /// Emitted when a successful call is made to this precompile
     event OwnerActs(bytes4 indexed method, address indexed owner, bytes data);
 }
