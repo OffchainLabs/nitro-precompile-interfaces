@@ -468,16 +468,16 @@ interface ArbOwner {
         uint64 compressionRatioBips
     ) external;
 
-    /// @notice Sets the minimum the raw byte price moves toward, in wei per raw byte
-    /// @notice Raising it above the current price does not take effect at once: the price rises toward it
+    /// @notice Sets the minimum raw byte price, in wei per raw byte
+    /// @notice Raising it above the current price does not take effect at once: the price rises to it
     /// @notice by at most the max price growth per block
     /// @notice Available in ArbOS version 70 and above
     function setRawByteMinPrice(
         uint256 weiPerByte
     ) external;
 
-    /// @notice Sets the minimum the raw byte price moves toward relative to the L2 base fee, in L2 gas per raw byte
-    /// @notice Raising it above the current price does not take effect at once: the price rises toward it
+    /// @notice Sets the minimum raw byte price as a multiple of the L2 base fee, in L2 gas per raw byte
+    /// @notice Raising it above the current price does not take effect at once: the price rises to it
     /// @notice by at most the max price growth per block
     /// @notice Available in ArbOS version 70 and above with default as 34
     function setRawByteMinGasPerByte(

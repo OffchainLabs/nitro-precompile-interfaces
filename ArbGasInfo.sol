@@ -195,11 +195,13 @@ interface ArbGasInfo {
     /// @notice Available in ArbOS version 70 and above
     function getRawByteBacklog() external view returns (uint64);
 
-    /// @notice Returns the minimum the raw byte price moves toward, in wei per raw byte
+    /// @notice Returns the minimum raw byte price, in wei per raw byte
+    /// @notice The price can be below it while the max price growth per block limits how fast it rises
     /// @notice Available in ArbOS version 70 and above
     function getRawByteMinPrice() external view returns (uint256);
 
-    /// @notice Returns the minimum the raw byte price moves toward relative to the L2 base fee, in L2 gas per raw byte
+    /// @notice Returns the minimum raw byte price as a multiple of the L2 base fee, in L2 gas per raw byte
+    /// @notice The price can be below it while the max price growth per block limits how fast it rises
     /// @notice Available in ArbOS version 70 and above
     function getRawByteMinGasPerByte() external view returns (uint64);
 
