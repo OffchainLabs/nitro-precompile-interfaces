@@ -222,8 +222,9 @@ interface ArbGasInfo {
     /// @notice Available in ArbOS version 70 and above
     function getRawByteExcessFeeRecipient() external view returns (address);
 
-    /// @notice Returns how many times a batch's cost per byte of the space it took on the parent chain
-    /// @notice the base price can reach, in basis points
+    /// @notice Returns the base price cap multiplier, in basis points, where 10000 is 1.0
+    /// @notice Each batch posting report caps the base price at this multiplier times the batch's cost,
+    /// @notice divided by the bytes of space the batch took on the parent chain
     /// @notice Available in ArbOS version 70 and above
     function getRawByteBasePriceCapMultiplierBips() external view returns (uint64);
 
