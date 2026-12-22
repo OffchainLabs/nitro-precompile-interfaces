@@ -485,8 +485,6 @@ interface ArbOwner {
     ) external;
 
     /// @notice Sets the largest factor the raw byte price can grow by from one block to the next, in basis points
-    /// @notice The limit holds even when it keeps the price below its target, including the minimums set by
-    /// @notice setRawByteMinPrice and setRawByteMinGasPerByte
     /// @notice Reverts if below 10000
     /// @notice Available in ArbOS version 70 and above with default as 10466
     function setRawByteMaxPriceGrowthBips(
