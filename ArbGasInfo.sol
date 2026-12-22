@@ -182,7 +182,8 @@ interface ArbGasInfo {
     /// @notice Available in ArbOS version 70 and above
     function getRawBytePrice() external view returns (uint256);
 
-    /// @notice Returns the L1 pricer's own price, which tracks the cost of posting data
+    /// @notice Returns the base price, in wei per raw byte: the price the L1 pricer sets at each batch posting report
+    /// @notice to cover the cost of posting data, before the minimums and the congestion multiplier are applied
     /// @notice Available in ArbOS version 70 and above
     function getRawByteBasePrice() external view returns (uint256);
 
