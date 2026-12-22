@@ -462,7 +462,6 @@ interface ArbOwner {
 
     /// @notice Switches the L1 pricer from charging per unit of compressed size to charging per raw byte
     /// @notice The compression ratio is the chain's recent raw bytes per byte compressed at its configured Brotli compression level, in basis points (10000 if compression is disabled)
-    /// @notice Converts the pricer's price per unit, units since update, equilibration units and reward rate to raw byte units and sets the amortized cost cap to zero
     /// @notice Reverts if already active, if the ratio is outside 5000 to 1000000, or if the backlog target, backlog window or max price growth are unset
     /// @notice Available in ArbOS version 70 and above
     function activateRawBytePricing(
