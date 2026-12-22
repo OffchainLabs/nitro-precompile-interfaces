@@ -487,7 +487,7 @@ interface ArbOwner {
     /// @notice Sets the largest factor the raw byte price can grow by from one block to the next, in basis points
     /// @notice Reverts if below 10000
     /// @notice Available in ArbOS version 70 and above with default as 10466
-    function setRawByteMaxPriceGrowthBips(
+    function setRawByteMaxPriceGrowthPerBlockBips(
         uint64 growthBips
     ) external;
 
@@ -495,14 +495,14 @@ interface ArbOwner {
     /// @notice The congestion backlog grows while data arrives faster than this and drains otherwise
     /// @notice Reverts if zero
     /// @notice Available in ArbOS version 70 and above with default as 285000
-    function setRawByteBacklogTarget(
+    function setRawByteBacklogTargetPerSecond(
         uint64 bytesPerSecond
     ) external;
 
-    /// @notice Sets the adjustment window of the raw byte congestion multiplier
+    /// @notice Sets the adjustment window of the raw byte congestion multiplier, in milliseconds
     /// @notice Reverts if zero
     /// @notice Available in ArbOS version 70 and above with default as 1828
-    function setRawByteBacklogWindow(
+    function setRawByteBacklogWindowMs(
         uint64 milliseconds
     ) external;
 

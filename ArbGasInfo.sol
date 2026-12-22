@@ -189,7 +189,7 @@ interface ArbGasInfo {
 
     /// @notice Returns the raw byte congestion multiplier, in basis points, where 10000 is 1.0
     /// @notice Available in ArbOS version 70 and above
-    function getRawByteCongestionMultiplier() external view returns (uint256);
+    function getRawByteCongestionMultiplierBips() external view returns (uint256);
 
     /// @notice Returns the raw byte congestion backlog, in raw bytes
     /// @notice Available in ArbOS version 70 and above
@@ -207,16 +207,16 @@ interface ArbGasInfo {
 
     /// @notice Returns the largest factor the raw byte price can grow by from one block to the next, in basis points
     /// @notice Available in ArbOS version 70 and above
-    function getRawByteMaxPriceGrowthBips() external view returns (uint64);
+    function getRawByteMaxPriceGrowthPerBlockBips() external view returns (uint64);
 
     /// @notice Returns the target throughput, in raw bytes per second
     /// @notice The congestion backlog grows while data arrives faster than this and drains otherwise
     /// @notice Available in ArbOS version 70 and above
-    function getRawByteBacklogTarget() external view returns (uint64);
+    function getRawByteBacklogTargetPerSecond() external view returns (uint64);
 
     /// @notice Returns the adjustment window of the raw byte congestion multiplier, in milliseconds
     /// @notice Available in ArbOS version 70 and above
-    function getRawByteBacklogWindow() external view returns (uint64);
+    function getRawByteBacklogWindowMs() external view returns (uint64);
 
     /// @notice Returns the account that receives L1 data fees paid above the base price,
     /// @notice once the fee reserve has reached its cap
