@@ -220,6 +220,11 @@ interface ArbGasInfo {
     /// @notice Available in ArbOS version 70 and above
     function getRawByteExcessFeeRecipient() external view returns (address);
 
+    /// @notice Returns how many times a batch's cost per byte of the space it took on the parent chain
+    /// @notice the L1 pricer's own price can reach, in basis points
+    /// @notice Available in ArbOS version 70 and above
+    function getRawByteBasePriceCapMultiplierBips() external view returns (uint64);
+
     /// @notice Returns the wei held to cover the L1 pricer's deficits
     /// @notice Available in ArbOS version 70 and above
     function getRawByteFeeReserve() external view returns (uint256);

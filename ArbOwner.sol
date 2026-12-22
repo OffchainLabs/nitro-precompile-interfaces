@@ -516,6 +516,15 @@ interface ArbOwner {
         address recipient
     ) external;
 
+    /// @notice Sets how many times a batch's cost per byte of the space it took on the parent chain
+    /// @notice the L1 pricer's own price can reach, in basis points
+    /// @notice Each batch posting report lowers a price above that, including while the L1 pricer is in deficit
+    /// @notice Reverts if below 10000
+    /// @notice Available in ArbOS version 70 and above with default as 100000
+    function setRawByteBasePriceCapMultiplierBips(
+        uint64 multiplierBips
+    ) external;
+
     /// @notice Sets the most the raw byte fee reserve holds, in wei
     /// @notice The reserve takes the part of each L1 data fee above the L1 pricer's own price until it reaches the cap,
     /// @notice and covers the L1 pricer's deficits. Only what does not fit goes to the excess fee recipient
