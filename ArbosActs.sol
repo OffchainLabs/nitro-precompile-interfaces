@@ -54,5 +54,20 @@ interface ArbosActs {
         uint256 l1BaseFeeWei
     ) external;
 
+    /**
+     * @param batchDataSize the bytes of the batch's data, wherever it was posted: the calldata itself,
+     * the capacity of its blobs, or the header plus the data a data availability committee holds
+     */
+    function batchPostingReportV3(
+        uint256 batchTimestamp,
+        address batchPosterAddress,
+        uint64 batchNumber,
+        uint64 batchCalldataLength,
+        uint64 batchCalldataNonZeros,
+        uint64 batchExtraGas,
+        uint256 l1BaseFeeWei,
+        uint64 batchDataSize
+    ) external;
+
     error CallerNotArbOS();
 }

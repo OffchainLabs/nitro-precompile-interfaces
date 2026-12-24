@@ -516,7 +516,7 @@ interface ArbOwner {
 
     /// @notice Sets the base price cap multiplier, in basis points, where 10000 is 1.0
     /// @notice Each batch posting report caps the base price at this multiplier times the batch's cost,
-    /// @notice divided by the bytes of space the batch took on the parent chain, including while the L1 pricer is in deficit
+    /// @notice divided by the bytes of the batch's data, including while the L1 pricer is in deficit
     /// @notice Reverts if below 10000
     /// @notice Available in ArbOS version 70 and above with default as 100000
     function setRawByteBasePriceCapMultiplierBips(
